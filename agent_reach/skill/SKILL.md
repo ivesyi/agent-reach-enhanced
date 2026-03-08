@@ -100,11 +100,34 @@ mcporter call 'xiaohongshu.publish_content(title: "标题", content: "正文", i
 ## 抖音 / Douyin (mcporter)
 
 ```bash
-mcporter call 'douyin.parse_douyin_video_info(share_link: "https://v.douyin.com/xxx/")'
+# 全面解析（ASR语音转写 + Gemini视觉理解，双路并行）
+mcporter call 'douyin.extract_douyin_text(share_link: "粘贴抖音分享文本")'
+
+# 仅获取无水印下载链接
 mcporter call 'douyin.get_douyin_download_link(share_link: "https://v.douyin.com/xxx/")'
+
+# 仅解析视频基本信息
+mcporter call 'douyin.parse_douyin_video_info(share_link: "https://v.douyin.com/xxx/")'
 ```
 
-> No login needed.
+`extract_douyin_text` 返回 JSON：
+```json
+{
+  "transcript": "语音文案...",
+  "video_understanding": {
+    "summary": "一句话概括",
+    "scenes": [...],
+    "on_screen_text": [...],
+    "characters": [...],
+    "mood": "...",
+    "key_points": [...]
+  }
+}
+```
+
+> No login needed. `extract_douyin_text` requires `GEMINI_API_KEY` env var and `ffmpeg` installed.
+> Start the server: `cd ~/.agent-reach/tools/douyin-mcp-server && source .venv/bin/activate && DYLD_LIBRARY_PATH=/opt/homebrew/lib douyin-mcp-server --transport sse --port 18070 &`
+> Register: `mcporter config add douyin http://localhost:18070/sse`
 
 ## 微信公众号 / WeChat Articles
 

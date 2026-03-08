@@ -8,3 +8,13 @@ build/
 .env
 .agent-reach/
 *.log
+.venv/
+.DS_Store
+
+# extends: only douyin-mcp-server is tracked, ignore everything else
+extends/*
+!extends/douyin-mcp-server/
+extends/douyin-mcp-server/.venv/
+extends/douyin-mcp-server/uv.lock
+extends/douyin-mcp-server/douyin-video.skill
+extends/.cursorrules
